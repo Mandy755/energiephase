@@ -1,0 +1,82 @@
+/* FILE: assets/css/timeline.css */
+/* ============================================================
+   Energiephase · How it Works (So funktioniert's) Timeline
+   Vertical connector line on mobile, horizontal on desktop.
+   Numbered glass nodes, amber accents.
+   ============================================================ */
+
+.timeline{position:relative;overflow:hidden}
+.timeline__glow{width:480px;height:480px;bottom:-160px;right:-160px}
+
+.timeline__track{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(1rem,2vw,1.5rem);
+}
+
+/* connecting line (desktop) */
+.timeline__track::before{
+  content:"";
+  position:absolute;
+  top:34px;left:8%;right:8%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,184,28,.5),rgba(255,184,28,.5),transparent);
+  z-index:0;
+}
+
+.timeline__step{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:var(--ep-space-3);
+}
+
+.timeline__node{
+  width:68px;height:68px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  font-family:var(--ep-font-display);
+  font-weight:800;
+  font-size:1.5rem;
+  color:var(--ep-text-ink);
+  background:var(--ep-yellow-gradient);
+  box-shadow:var(--ep-shadow-glow);
+  border:4px solid var(--ep-navy-800);
+  transition:transform var(--ep-dur) var(--ep-ease);
+}
+.timeline__step:hover .timeline__node{transform:translateY(-4px) scale(1.05)}
+
+.timeline__card{
+  width:100%;
+  padding:clamp(1.2rem,2vw,1.6rem);
+  border-radius:var(--ep-radius);
+  background:var(--ep-glass);
+  background-image:var(--ep-glass-gradient);
+  border:1px solid var(--ep-glass-border);
+  backdrop-filter:blur(var(--ep-blur));
+  -webkit-backdrop-filter:blur(var(--ep-blur));
+  box-shadow:var(--ep-shadow-sm);
+}
+.timeline__title{font-size:1.2rem;margin-bottom:var(--ep-space-2)}
+.timeline__text{color:var(--ep-text-muted);font-size:.96rem;line-height:var(--ep-lh-body)}
+
+/* ---------- Responsive: vertical ---------- */
+@media (max-width:860px){
+  .timeline__track{grid-template-columns:1fr;gap:var(--ep-space-5)}
+  .timeline__track::before{
+    top:0;bottom:0;left:34px;right:auto;
+    width:2px;height:auto;
+    background:linear-gradient(180deg,transparent,rgba(255,184,28,.5),rgba(255,184,28,.5),transparent);
+  }
+  .timeline__step{
+    flex-direction:row;
+    align-items:flex-start;
+    text-align:left;
+    gap:var(--ep-space-5);
+  }
+  .timeline__node{flex:0 0 auto;width:60px;height:60px;font-size:1.3rem}
+}

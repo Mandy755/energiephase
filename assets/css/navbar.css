@@ -1,0 +1,213 @@
+/* FILE: assets/css/navbar.css */
+/* ============================================================
+   Energiephase · Navbar
+   Design system reference: the Solar-Check quiz card.
+   Matches: glass surface, 26px radius family, soft premium
+   shadow, amber accent (#FFB81C), Manrope display / Inter body,
+   quiz-style hover lift on interactive elements.
+   Depends on: variables.css, style.css
+   ============================================================ */
+
+/* Sits above the fixed background gradient */
+.ep-nav{
+  position:sticky;
+  top:0;
+  z-index:var(--ep-z-nav);
+  padding-block:.85rem;
+  /* translucent glass rail, same language as the quiz card surface */
+  background:rgba(6,15,30,.55);
+  backdrop-filter:blur(var(--ep-blur-strong)) saturate(140%);
+  -webkit-backdrop-filter:blur(var(--ep-blur-strong)) saturate(140%);
+  border-bottom:1px solid var(--ep-glass-border);
+  transition:background var(--ep-dur) var(--ep-ease),
+             box-shadow var(--ep-dur) var(--ep-ease),
+             border-color var(--ep-dur) var(--ep-ease),
+             padding var(--ep-dur) var(--ep-ease);
+}
+
+/* Condensed + deeper glass once the user scrolls (toggled by app.js) */
+.ep-nav.is-scrolled{
+  padding-block:.5rem;
+  background:rgba(6,15,30,.8);
+  border-bottom-color:var(--ep-glass-border-hi);
+  box-shadow:var(--ep-shadow);
+}
+
+.ep-nav__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--ep-space-5);
+}
+
+/* ---------- Brand / Logo ---------- */
+.ep-nav__brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  font-family:var(--ep-font-display);
+  font-weight:800;
+  font-size:1.3rem;
+  letter-spacing:var(--ep-tracking-tight);
+  color:var(--ep-text);
+  flex:0 0 auto;
+}
+.ep-nav__logo{
+  width:38px;height:38px;
+  border-radius:11px;              /* echoes the quiz brand mark tile */
+  flex:0 0 auto;
+  box-shadow:var(--ep-shadow-glow);
+  transition:transform var(--ep-dur) var(--ep-ease);
+}
+.ep-nav__brand:hover .ep-nav__logo{transform:translateY(-2px) rotate(-4deg)}
+.ep-nav__brand-name b{color:var(--ep-text)}
+.ep-nav__brand-name span{color:var(--ep-yellow)}
+
+/* ---------- Desktop Links ---------- */
+.ep-nav__links{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  margin-inline:auto;               /* center the nav cluster */
+}
+.ep-nav__link{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  font-size:.98rem;
+  font-weight:500;
+  color:var(--ep-text-soft);
+  padding:.6rem .95rem;
+  border-radius:var(--ep-radius-pill);
+  transition:color var(--ep-dur) var(--ep-ease),
+             background var(--ep-dur) var(--ep-ease);
+}
+.ep-nav__link:hover{
+  color:var(--ep-text);
+  background:var(--ep-glass);
+}
+/* animated underline dot, same amber glow as quiz accents */
+.ep-nav__link::after{
+  content:"";
+  position:absolute;
+  left:50%;bottom:.38rem;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--ep-yellow);
+  box-shadow:0 0 10px 1px var(--ep-yellow);
+  transform:translateX(-50%) scale(0);
+  transition:transform var(--ep-dur) var(--ep-ease);
+}
+.ep-nav__link:hover::after,
+.ep-nav__link.is-active::after{transform:translateX(-50%) scale(1)}
+.ep-nav__link.is-active{color:var(--ep-text)}
+
+/* ---------- Right cluster (CTA) ---------- */
+.ep-nav__cta{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  flex:0 0 auto;
+}
+/* uses .ep-btn .ep-btn--primary .ep-btn--sm from style.css */
+
+/* ---------- Mobile burger ---------- */
+.ep-nav__burger{
+  --_b:24px;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  width:46px;height:46px;
+  border-radius:var(--ep-radius-sm);
+  background:var(--ep-glass);
+  border:1px solid var(--ep-glass-border);
+  backdrop-filter:blur(var(--ep-blur));
+  -webkit-backdrop-filter:blur(var(--ep-blur));
+  transition:background var(--ep-dur) var(--ep-ease),border-color var(--ep-dur) var(--ep-ease);
+}
+.ep-nav__burger:hover{border-color:var(--ep-glass-border-hi);background:var(--ep-glass-strong)}
+.ep-nav__burger span{
+  display:block;
+  width:var(--_b);height:2px;
+  margin-inline:auto;
+  border-radius:2px;
+  background:var(--ep-text);
+  transition:transform var(--ep-dur) var(--ep-ease),
+             opacity var(--ep-dur-fast) var(--ep-ease),
+             width var(--ep-dur) var(--ep-ease);
+}
+
+/* Burger -> X when menu open */
+.ep-nav.is-open .ep-nav__burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.ep-nav.is-open .ep-nav__burger span:nth-child(2){opacity:0;width:0}
+.ep-nav.is-open .ep-nav__burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- Mobile Menu Panel (glass, quiz-card radius) ---------- */
+.ep-nav__mobile{
+  position:fixed;
+  inset:76px var(--ep-container-pad) auto var(--ep-container-pad);
+  z-index:var(--ep-z-nav);
+  display:flex;
+  flex-direction:column;
+  gap:.25rem;
+  padding:var(--ep-space-4);
+  border-radius:var(--ep-radius-lg);
+  background:rgba(8,18,38,.92);
+  background-image:var(--ep-glass-gradient);
+  border:1px solid var(--ep-glass-border);
+  backdrop-filter:blur(var(--ep-blur-strong));
+  -webkit-backdrop-filter:blur(var(--ep-blur-strong));
+  box-shadow:var(--ep-shadow-lg),var(--ep-shadow-inset);
+  /* hidden state */
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-14px) scale(.98);
+  transform-origin:top center;
+  transition:opacity var(--ep-dur) var(--ep-ease),
+             transform var(--ep-dur) var(--ep-ease),
+             visibility var(--ep-dur) var(--ep-ease);
+}
+.ep-nav.is-open .ep-nav__mobile{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+.ep-nav__mobile-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--ep-font-display);
+  font-weight:600;
+  font-size:1.05rem;
+  color:var(--ep-text-soft);
+  padding:.95rem 1rem;
+  border-radius:var(--ep-radius-sm);
+  transition:background var(--ep-dur) var(--ep-ease),color var(--ep-dur) var(--ep-ease);
+}
+.ep-nav__mobile-link:hover{background:var(--ep-glass);color:var(--ep-text)}
+.ep-nav__mobile-cta{margin-top:var(--ep-space-3)}
+
+/* Backdrop behind mobile menu */
+.ep-nav__backdrop{
+  position:fixed;
+  inset:0;
+  z-index:calc(var(--ep-z-nav) - 1);
+  background:rgba(3,8,20,.55);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity var(--ep-dur) var(--ep-ease),visibility var(--ep-dur) var(--ep-ease);
+}
+.ep-nav.is-open .ep-nav__backdrop{opacity:1;visibility:visible}
+
+/* ---------- Responsive switch ---------- */
+@media (max-width:900px){
+  .ep-nav__links{display:none}
+  .ep-nav__cta .ep-btn:not(.ep-nav__burger){display:none}
+  .ep-nav__burger{display:flex}
+}
+@media (min-width:901px){
+  .ep-nav__mobile,.ep-nav__backdrop{display:none}
+}

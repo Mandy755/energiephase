@@ -1,0 +1,105 @@
+/* ============================================================
+   variables.css · Energiephase Design Tokens
+   ============================================================ */
+:root{
+
+  /* ---------- Brand Colors ---------- */
+  --ep-yellow:#FFB81C;
+  --ep-yellow-hi:#FFD36E;
+  --ep-yellow-deep:#F5A400;
+
+  /* ---------- Dark Blue Base ---------- */
+  --ep-navy-900:#050B1A;
+  --ep-navy-800:#081226;
+  --ep-navy-700:#0C1B38;
+  --ep-navy-600:#12264C;
+  --ep-navy-500:#1B3A6B;
+
+  /* ---------- Surfaces (Glassmorphism) ---------- */
+  --ep-glass:rgba(255,255,255,.06);
+  --ep-glass-strong:rgba(255,255,255,.09);
+  --ep-glass-border:rgba(255,255,255,.12);
+  --ep-glass-border-hi:rgba(255,255,255,.22);
+
+  /* ---------- Text ---------- */
+  --ep-text:#F4F8FF;
+  --ep-text-soft:#C3D0E4;
+  --ep-text-muted:#8095B0;
+  --ep-text-ink:#071022;      /* text on yellow */
+
+  /* ---------- Gradients ---------- */
+  --ep-bg-gradient:
+     radial-gradient(1200px 700px at 82% -8%, rgba(255,184,28,.16), transparent 58%),
+     radial-gradient(1000px 800px at -10% 110%, rgba(28,86,168,.28), transparent 60%),
+     linear-gradient(180deg, #050B1A 0%, #081226 45%, #0A1730 100%);
+  --ep-yellow-gradient:linear-gradient(100deg, var(--ep-yellow-hi), var(--ep-yellow) 55%, var(--ep-yellow-deep));
+  --ep-glass-gradient:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+
+  /* ---------- Typography ---------- */
+  --ep-font-display:'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ep-font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ep-fs-hero:clamp(2.8rem, 6vw, 5rem);
+  --ep-fs-h2:clamp(2rem, 3.8vw, 3.1rem);
+  --ep-fs-h3:clamp(1.25rem, 1.8vw, 1.6rem);
+  --ep-fs-lead:clamp(1.05rem, 1.5vw, 1.3rem);
+  --ep-fs-body:1rem;
+  --ep-fs-small:.875rem;
+
+  --ep-lh-tight:1.1;
+  --ep-lh-snug:1.3;
+  --ep-lh-body:1.65;
+
+  --ep-tracking-tight:-.03em;
+  --ep-tracking-wide:.12em;
+
+  /* ---------- Spacing Scale ---------- */
+  --ep-space-1:.25rem;
+  --ep-space-2:.5rem;
+  --ep-space-3:.75rem;
+  --ep-space-4:1rem;
+  --ep-space-5:1.5rem;
+  --ep-space-6:2rem;
+  --ep-space-7:3rem;
+  --ep-space-8:4rem;
+  --ep-space-9:6rem;
+  --ep-space-10:8rem;
+
+  --ep-section-y:clamp(4.5rem, 9vw, 8rem);
+
+  /* ---------- Layout ---------- */
+  --ep-container:1200px;
+  --ep-container-wide:1360px;
+  --ep-container-pad:clamp(1.25rem, 4vw, 2rem);
+
+  /* ---------- Radius ---------- */
+  --ep-radius-sm:12px;
+  --ep-radius:18px;
+  --ep-radius-lg:26px;
+  --ep-radius-xl:34px;
+  --ep-radius-pill:999px;
+
+  /* ---------- Shadows (premium, layered) ---------- */
+  --ep-shadow-sm:0 4px 14px -6px rgba(3,8,20,.5);
+  --ep-shadow:0 20px 45px -22px rgba(3,8,20,.7);
+  --ep-shadow-lg:0 40px 90px -40px rgba(3,8,20,.85);
+  --ep-shadow-glow:0 20px 60px -18px rgba(255,184,28,.45);
+  --ep-shadow-inset:inset 0 1px 0 rgba(255,255,255,.10);
+
+  /* ---------- Motion ---------- */
+  --ep-ease:cubic-bezier(.22,1,.36,1);
+  --ep-ease-out:cubic-bezier(.16,1,.3,1);
+  --ep-dur-fast:.18s;
+  --ep-dur:.35s;
+  --ep-dur-slow:.6s;
+
+  /* ---------- Z-index ---------- */
+  --ep-z-nav:100;
+  --ep-z-overlay:200;
+  --ep-z-modal:300;
+
+  /* ---------- Blur ---------- */
+  --ep-blur:16px;
+  --ep-blur-strong:26px;
+}
+
